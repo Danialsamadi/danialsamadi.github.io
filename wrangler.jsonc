@@ -2,12 +2,17 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "0xdanis",
   "compatibility_date": "2026-11-21",
-  // Static Astro build; no Worker code needed.
+  "main": "worker/index.ts",
   "routes": [
     { "pattern": "0xdanis.com", "custom_domain": true },
     { "pattern": "www.0xdanis.com", "custom_domain": true }
   ],
   "assets": {
-    "directory": "./dist"
-  }
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "0xdanis-likes", "database_id": "b68eb442-385f-43f6-b7d8-6e88de4a11ea" }
+  ]
 }

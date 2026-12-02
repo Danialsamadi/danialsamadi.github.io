@@ -9,7 +9,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const site = getSite(lang);
 const { home, now, links } = site;
-const latest = (await getPosts()).slice(0, 2);
+const latest = (await getPosts(lang)).slice(0, 2);
 ---
 
 <Base title={t("brand")} description={t("desc.home")}>
@@ -39,7 +39,7 @@ const latest = (await getPosts()).slice(0, 2);
       <div class="group">
         {latest.map((p) => (
           <a href={localize(`/blog/${p.id}`, lang)} class="row">
-            <span class="grow" lang="en"><b><bdi>{p.data.title}</bdi></b><small><bdi>{meta(p)}</bdi></small></span><Chev />
+            <span class="grow" lang={p.lang}><b><bdi>{p.data.title}</bdi></b><small><bdi>{meta(p)}</bdi></small></span><Chev />
           </a>
         ))}
       </div>

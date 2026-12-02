@@ -78,6 +78,11 @@ h3.title3, h2.title3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; font
 .row .grow { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .row .grow b { font-size: 17px; line-height: 1.3; font-weight: 600; }
 .row.post .grow b { font-size: 19px; }
+.row.post { align-items: flex-start; padding-block: 16px; }
+.row.post .sum { font-size: 15px; line-height: 1.45; color: var(--label); opacity: .85; }
+.row.post .thumb { flex: none; width: 96px; height: 72px; border-radius: 12px; object-fit: cover; background: var(--fill); }
+.rss-line { margin: -8px 0 16px; }
+.rss-link { text-decoration: underline; text-underline-offset: 3px; }
 .row .grow small { font-size: 13px; line-height: 1.4; color: var(--label-2); }
 .chev { flex-shrink: 0; color: var(--label-2); }
 .kv { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 16px 20px; }
@@ -125,6 +130,12 @@ h3.title3, h2.title3 { margin: 0 0 6px; font-size: 20px; line-height: 1.25; font
 .prose code { font: .9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--fill); padding: 1px 6px; border-radius: 6px; }
 .prose pre { overflow-x: auto; background: var(--card); padding: 16px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
 .prose pre code { background: none; padding: 0; }
+.like { border: 0; cursor: pointer; font-variant-numeric: tabular-nums; }
+.like svg { fill: none; }
+.like[aria-pressed="true"] svg { fill: #ff375f; stroke: #ff375f; }
+.like[hidden] { display: none; }
+.comments { margin-top: 48px; }
+.comments [data-giscus-term] { min-height: 120px; }
 .post-foot { margin-top: 48px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .post-foot b { font-size: 17px; line-height: 1.3; font-weight: 600; }
 .post-foot .btns { gap: 8px; }

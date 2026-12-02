@@ -45,6 +45,7 @@ const tabs = site.tabs.map((tab) => ({ ...tab, href: localize(tab.route, lang) }
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" hreflang="en" href={new URL(localize(path, "en"), Astro.site)} />
     <link rel="alternate" hreflang="fa" href={new URL(localize(path, "fa"), Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title={t("brand")} href={new URL(localize("/rss.xml", lang), Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL(localize(path, "en"), Astro.site)} />
     <script is:inline>
       // Default dark; user choice in localStorage. Re-applied after each client-side navigation.
@@ -97,7 +98,7 @@ const tabs = site.tabs.map((tab) => ({ ...tab, href: localize(tab.route, lang) }
     </nav>
     <div class="content">
       <main class:list={{ narrow }}><slot /></main>
-      <footer class="foot">{site.pageCopy.footer}</footer>
+      <footer class="foot">{site.pageCopy.footer} · <a href={localize("/rss.xml", lang)} class="rss-link">RSS</a></footer>
     </div>
   </body>
 </html>

@@ -1,0 +1,36 @@
+---
+import { getLangFromUrl, useTranslations } from "@/i18n/utils";
+const { slug } = Astro.props as { slug: string };
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+
+<button type="button" class="press btn like" data-like={slug} aria-pressed="false" aria-label={t("post.like")} hidden>
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+  <span data-count>0</span>
+</button>
+
+<script>
+  const fmt = (n: number) => new Intl.NumberFormat(document.documentElement.lang === "fa" ? "fa-IR" : "en-US").format(n);
+  const show = (btn: HTMLButtonElement, d: { n: number; liked: boolean }) => {
+    btn.dataset.n = String(d.n);
+    btn.querySelector("[data-count]")!.textContent = fmt(d.n);
+    btn.setAttribute("aria-pressed", String(d.liked));
+    btn.hidden = false;
+  };
+  const call = async (slug: string, method: string) => {
+    const r = await fetch(`/api/likes/${slug}`, { method });
+    if (!r.ok || !r.headers.get("content-type")?.includes("json")) throw new Error(String(r.status));
+    return r.json();
+  };
+  document.addEventListener("astro:page-load", () => {
+    const btn = document.querySelector<HTMLButtonElement>("[data-like]");
+    if (!btn) return;
+    const slug = btn.dataset.like!;
+    call(slug, "GET").then((d) => show(btn, d)).catch(() => {});
+    btn.onclick = () => {
+      const liked = btn.getAttribute("aria-pressed") === "true";
+      show(btn, { n: Number(btn.dataset.n) + (liked ? -1 : 1), liked: !liked });
+      call(slug, liked ? "DELETE" : "POST").then((d) => show(btn, d)).catch(() => {});
+    };
+  });
+</script>

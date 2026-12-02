@@ -1,0 +1,30 @@
+@import url("https://giscus.app/themes/dark.css");
+main {
+  --color-canvas-default: #1c1c1e;
+  --color-canvas-subtle: rgba(118,118,128,.24);
+  --color-canvas-overlay: #1c1c1e;
+  --color-canvas-inset: rgba(118,118,128,.24);
+  --color-border-default: rgba(84,84,88,.6);
+  --color-border-muted: rgba(84,84,88,.6);
+  --color-fg-default: #fff;
+  --color-fg-muted: rgba(235,235,245,.6);
+  --color-accent-fg: #fff;
+  --color-accent-emphasis: rgba(84,84,88,.6);
+  --color-btn-bg: rgba(118,118,128,.24);
+  --color-btn-border: transparent;
+  --color-btn-hover-bg: rgba(84,84,88,.6);
+  --color-btn-text: #fff;
+  --color-btn-primary-bg: #fff;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #fff;
+  --color-btn-primary-text: #000;
+  --color-btn-primary-disabled-bg: rgba(84,84,88,.6);
+  --color-btn-primary-disabled-text: rgba(235,235,245,.6);
+  --color-btn-primary-disabled-border: transparent;
+  --color-social-reaction-bg-hover: rgba(118,118,128,.24);
+  --color-social-reaction-bg-reacted-hover: rgba(118,118,128,.24);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, system-ui, sans-serif;
+}
+.btn, .gsc-reactions-button, .gsc-social-reaction-summary-item, .gsc-direct-reaction-button { border-radius: 999px !important; }
+.gsc-comment-box, .gsc-comment > div, .gsc-comment-box-textarea, .gsc-comment-box-preview, .gsc-reply-box { border-radius: 16px !important; }
+.gsc-comment-box-tabs, .gsc-comment-box-bottom { border: 0 !important; }

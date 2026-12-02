@@ -364,9 +364,5 @@
       "postFooter": "roast it or ask me anything"
     }
   },
-  "postSlugs": [
-    "your-agent-is-ignoring-your-rules-file",
-    "i-stopped-grading-my-memory-system-on-locomo",
-    "sqlite-made-my-search-460x-faster"
-  ]
+  "giscus": { "repoId": "R_kgDONstuHg", "categoryId": "DIC_kwDONstuHs4DMcaH" }
 }

@@ -2,23 +2,30 @@
 import Base from "@/layouts/Base.astro";
 import PageHead from "@/components/PageHead.astro";
 import Chev from "@/components/Chev.astro";
-import { getPosts, meta } from "@/lib";
+import { getPosts, meta, summary, fmtDate } from "@/lib";
 import { getLangFromUrl, useTranslations, getSite, localize, langPaths } from "@/i18n/utils";
 export const getStaticPaths = langPaths;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const site = getSite(lang);
 const c = site.pageCopy.blog;
-const posts = await getPosts();
+const posts = await getPosts(lang);
 ---
 
 <Base title={site.tabs[2].label} description={t("desc.blog")}>
   <PageHead eyebrow={c.eyebrow} title={c.title} intro={c.intro} />
+  <p class="foot-note rss-line"><a href={localize("/rss.xml", lang)} class="rss-link">{t("blog.rss")}</a></p>
   {posts.length > 0 ? (
     <div class="group">
       {posts.map((p) => (
         <a href={localize(`/blog/${p.id}`, lang)} class="row post">
-          <span class="grow" lang="en"><b><bdi>{p.data.title}</bdi></b><small><bdi>{meta(p)}</bdi></small></span><Chev />
+          {p.data.image && <img src={p.data.image} alt="" width="96" height="72" loading="lazy" class="thumb" />}
+          <span class="grow">
+            <small lang={lang}>{fmtDate(p.data.date, lang)}</small>
+            <b lang={p.lang}><bdi>{p.data.title}</bdi></b>
+            <span class="sum" lang={p.lang}><bdi>{summary(p)}</bdi></span>
+            <small lang={p.lang}><bdi>{meta(p)}</bdi></small>
+          </span><Chev />
         </a>
       ))}
     </div>
