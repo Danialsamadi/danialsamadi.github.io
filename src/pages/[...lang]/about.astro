@@ -15,7 +15,7 @@ const c = site.pageCopy.about;
     {site.chapters.map((ch) => (
       <li>
         <span class="tl-when">{ch.when}</span>
-        <div class="card"><h2 class="title3">{ch.t}</h2><p>{ch.b}</p></div>
+        <div class:list={["card", { "has-img": ch.img }]}>{ch.img && <img src={ch.img} alt={ch.alt} width={ch.w} height={ch.h} loading="lazy" decoding="async" class="ch-img" />}<div class="ch-text"><h2 class="title3">{ch.t}</h2><p>{ch.b}</p></div></div>
       </li>
     ))}
   </ol>

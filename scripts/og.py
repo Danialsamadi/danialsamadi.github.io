@@ -18,7 +18,7 @@ def card(rtl):
     bg=bg.filter(ImageFilter.GaussianBlur(120))
     bg=bg.resize((W//30,H//30),Image.BILINEAR).resize((W,H),Image.NEAREST)
     d=ImageDraw.Draw(bg)
-    ghost=Image.open(f'{root}/public/ghost.gif').convert('RGBA').resize((150,150),Image.NEAREST)
+    ghost=Image.open(f'{root}/public/ghost.webp').convert('RGBA').resize((150,150),Image.NEAREST)
     bg.paste(ghost,(W-70-150 if rtl else 70,70),ghost)
     if rtl:
         # anchor 'r*' = right-aligned at x; raqm handles shaping and direction

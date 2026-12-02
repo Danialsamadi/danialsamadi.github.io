@@ -127,27 +127,47 @@
     {
       "t": "c++ and a half-burnt gpu",
       "b": "I loved code as a kid. I went to NODET, Iran’s school for gifted and talented kids, and started with C++ in Code::Blocks on a pretty old Asus laptop. Super fun. I also half-burnt its GPU by accident. Worth it.",
-      "when": "as a kid"
+      "when": "as a kid",
+      "img": "/burnt-gpu.webp",
+      "w": 1200,
+      "h": 896,
+      "alt": "Hand-drawn graphics card with a scorched, smoking corner"
     },
     {
       "t": "the wrong major",
       "b": "Then high school put me in experimental science. Weird time. Back home, if you want computer science, you’re supposed to take the math track. But I was always more of a problem solver than anything, so whenever something broke, I’d write a bash script to fix it. Then I went and studied biotechnology at university. Like you do.",
-      "when": "high school"
+      "when": "high school",
+      "img": "/wrong-major.webp",
+      "w": 1200,
+      "h": 896,
+      "alt": "Hand-drawn microscope and flask surrounded by code: ls, bash, curly braces"
     },
     {
       "t": "internet at 3 a.m.",
       "b": "The internet in Iran was heavily filtered. You couldn’t reach half of anything. Even pushing to GitHub meant waiting until 3 a.m. for a connection that actually worked. I hated that. It’s also why free internet and VPN tools are personal for me.",
-      "when": "back in iran"
+      "when": "back in iran",
+      "img": "/3am.webp",
+      "w": 1200,
+      "h": 1055,
+      "alt": "Hand-drawn tangled scribble over a small flower under a crescent moon"
     },
     {
       "t": "canada, finally",
       "b": "So I left and finally studied the thing I actually loved: Computer Programming at Algonquin College. Graduated in December 2025 with an A.",
-      "when": "dec 2025"
+      "when": "dec 2025",
+      "img": "/canada.webp",
+      "w": 805,
+      "h": 662,
+      "alt": "Hand-drawn paper plane landing on a maple leaf, next to a monitor with curly braces sprouting a seedling"
     },
     {
       "t": "a networking guy who codes",
       "b": "I really get how the network layer works, and most of my tools live there: v2go, cf-knife, a dashboard that tracks internet shutdowns in Iran. Open source networking is where I want to keep spending my time.",
-      "when": "now"
+      "when": "now",
+      "img": "/networking.webp",
+      "w": 1200,
+      "h": 703,
+      "alt": "Hand-drawn layers of lines with roots reaching down and branching up into dotted loops and circles"
     }
   ],
   "loves": [
